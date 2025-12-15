@@ -1,0 +1,41 @@
+{% extends "tracker/base.html" %}
+{% block content %}
+  <div class="card">
+    <h2>{{ mode }} Application</h2>
+    <form method="post">
+    {% csrf_token %}
+
+    <div class="grid-2">
+        <div class="field">
+        <label for="{{ form.company_name.id_for_label }}">Company</label>
+        {{ form.company_name }}
+        </div>
+
+        <div class="field">
+        <label for="{{ form.title.id_for_label }}">Title</label>
+        {{ form.title }}
+        </div>
+
+        <div class="field">
+        <label for="{{ form.date_applied.id_for_label }}">Date applied</label>
+        {{ form.date_applied }}
+        </div>
+
+        <div class="field">
+        <label for="{{ form.status.id_for_label }}">Status</label>
+        {{ form.status }}
+        </div>
+    </div>
+
+    <div class="field">
+        <label for="{{ form.notes.id_for_label }}">Notes</label>
+        {{ form.notes }}
+    </div>
+
+    <div class="actions" style="margin-top: 10px;">
+        <button type="submit">Save</button>
+        <a href="{% url 'tracker:application_list' %}">Cancel</a>
+    </div>
+    </form>
+</div>
+{% endblock %}

@@ -1,0 +1,42 @@
+{% extends "tracker/base.html" %}
+{% block content %}
+  <div class="card">
+    <h2>Dashboard</h2>
+
+    {{ status_labels|json_script:"status-labels" }}
+    {{ status_values|json_script:"status-values" }}
+    {{ weekly_labels|json_script:"weekly-labels" }}
+    {{ weekly_values|json_script:"weekly-values" }}
+
+    <div class="row">
+      <div class="card" style="flex: 1 1 420px;">
+        <h3>Applications by Status</h3>
+        <canvas id="statusChart"></canvas>
+      </div>
+      <div class="card" style="flex: 1 1 420px;">
+        <h3>Applications per Week (last ~8 weeks)</h3>
+        <canvas id="weeklyChart"></canvas>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script>
+    const statusLabels = JSON.parse(document.getElementById("status-labels").textContent);
+    const statusValues = JSON.parse(document.getElementById("status-values").textContent);
+    const weeklyLabels = JSON.parse(document.getElementById("weekly-labels").textContent);
+    const weeklyValues = JSON.parse(document.getElementById("weekly-values").textContent);
+
+    new Chart(document.getElementById("statusChart"), {
+      type: "bar",
+      data: { labels: statusLabels, datasets: [{ label: "Count", data: statusValues }] },
+      options: { responsive: true }
+    });
+
+    new Chart(document.getElementById("weeklyChart"), {
+      type: "line",
+      data: { labels: weeklyLabels, datasets: [{ label: "Count", data: weeklyValues }] },
+      options: { responsive: true }
+    });
+  </script>
+{% endblock %}

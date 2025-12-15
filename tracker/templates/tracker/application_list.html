@@ -1,0 +1,70 @@
+{% extends "tracker/base.html" %}
+{% block content %}
+  <!-- nav bar -->
+<div class="card" style="display:flex; justify-content: space-between; align-items:center;">
+    <h2 style="margin:0;">Applications</h2>
+
+    <a class="btn-primary" href="{% url 'tracker:application_create' %}">
+        + New Application
+    </a>
+    </div>
+
+    <!-- filters -->
+    <div class="card">
+    <form method="get" class="grid-2">
+        <div class="field">
+        <label>Status</label>
+        <select name="status">
+            <option value="">All</option>
+            {% for value,label in status_choices %}
+            <option value="{{ value }}" {% if status == value %}selected{% endif %}>
+                {{ label }}
+            </option>
+            {% endfor %}
+        </select>
+        </div>
+
+        <div class="field">
+        <label>Company contains</label>
+        <input name="company" value="{{ company }}" />
+        </div>
+
+        <div class="field">
+        <label>Title contains</label>
+        <input name="q" value="{{ q }}" />
+        </div>
+
+        <div class="field" style="align-self:end;">
+        <button type="submit">Filter</button>
+        </div>
+    </form>
+    </div>
+
+<!-- results -->
+<div class="card">
+    <table>
+      <thead>
+        <tr>
+            <th>Company</th>
+            <th>Title</th>
+            <th>Status</th>
+            <th>Date applied</th>
+            <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for app in applications %}
+        <tr>
+            <td>{{ app.company.name }}</td>
+            <td>{{ app.title }}</td>
+            <td>{{ app.get_status_display }}</td>
+            <td>{{ app.date_applied }}</td>
+            <td><a href="{% url 'tracker:application_edit' app.id %}">Edit</a></td>
+        </tr>
+        {% empty %}
+            <tr><td colspan="5" class="muted">No applications yet.</td></tr>
+        {% endfor %}
+    </tbody>
+</table>
+</div>
+{% endblock %}
